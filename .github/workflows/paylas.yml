@@ -20,6 +20,7 @@ on:
 permissions:
   actions: write
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -139,6 +140,18 @@ jobs:
             git commit -m "Durum"
             for i in 1 2 3 4; do git push origin HEAD:main && break; git pull --rebase -X theirs origin main; sleep 3; done
           fi
+
+      - name: Hata olursa haber ver
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash haber.sh hata
+
+      - name: Düzeldiyse kaydı kapat
+        if: success() && steps.kip.outputs.kip == 'paylas'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash haber.sh duzeldi
 
       - name: Bir sonraki paylaşım için uyandırmayı kur
         if: always()

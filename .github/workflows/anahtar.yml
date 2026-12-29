@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: lehimize-anahtar
@@ -32,3 +33,15 @@ jobs:
         with:
           path: .igtok
           key: igtok-${{ github.run_id }}
+
+      - name: Hata olursa haber ver
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash haber.sh hata "Instagram anahtarı yenilenemedi"
+
+      - name: Düzeldiyse kaydı kapat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash haber.sh duzeldi "Instagram anahtarı yenilenemedi"
