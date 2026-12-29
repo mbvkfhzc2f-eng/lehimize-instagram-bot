@@ -116,7 +116,14 @@
   }
  },
  "slotlar": {},
- "hatalar": {},
+ "hatalar": {
+  "h1-k": 1
+ },
  "atlanan": {},
- "drive_eksik": []
+ "drive_eksik": [],
+ "son_hata": {
+  "zaman": "2026-12-29T04:39:19+03:00",
+  "gonderi": "h1-k",
+  "hata": "Instagram 400 (media_publish): The media is not ready for publishing, please wait for a moment · 9007 · 2207027"
+ }
 }
