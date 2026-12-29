@@ -1,6 +1,6 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 29.12.2026 19:00
+Son güncelleme: 30.12.2026 01:46
 
 ## Sıradakiler
 
@@ -14,17 +14,15 @@ Son güncelleme: 29.12.2026 19:00
 | 04.01.2027 19:00 | Reel | E-duruşma butonu |
 | 05.01.2027 19:00 | Reel | Üç kelime |
 | 06.01.2027 19:00 | Reel | Adaş avukat |
-| 07.01.2027 19:00 | Reel | Burnun bir eser |
-| 08.01.2027 19:00 | Reel | Kemik yaşı |
-| 09.01.2027 19:00 | Reel | Bekletme dilekçesi |
-| 10.01.2027 19:00 | Reel | Başkasının mazereti |
-| 11.01.2027 19:00 | Reel | Erzurum otobüsü |
-| 12.01.2027 19:00 | Reel | Üç adliye bir saat |
-| 13.01.2027 19:00 | Reel | Süreden ret |
-| 14.01.2027 19:00 | Reel | Uydurma emsal |
-| 15.01.2027 19:00 | Reel | Yaz babam yaz |
-| 16.01.2027 19:00 | Reel | Ölünün açtığı dava |
-| 17.01.2027 19:00 | Reel | Değişen emsal |
+| 07.01.2027 19:00 | Reel | Yaz babam yaz |
+| 08.01.2027 19:00 | Reel | Başkasının mazereti |
+| 09.01.2027 19:00 | Reel | Burnun bir eser |
+| 10.01.2027 19:00 | Reel | Üç adliye bir saat |
+| 11.01.2027 19:00 | Reel | Ölünün açtığı dava |
+| 12.01.2027 19:00 | Reel | Bekletme dilekçesi |
+| 13.01.2027 19:00 | Reel | Değişen emsal |
+| 14.01.2027 19:00 | Reel | Erzurum otobüsü |
+| 15.01.2027 19:00 | Reel | Kemik yaşı |
 
 ## Paylaşılanlar
 
