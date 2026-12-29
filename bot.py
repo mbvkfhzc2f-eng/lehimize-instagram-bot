@@ -211,6 +211,18 @@ def hazirla_kayit(api, ig, is_, cfg):
     return cid
 
 
+def yayinla(api, ig, cid):
+    """Hazır kaydı yayınlar. Instagram "hazır" dedikten sonra bile bazen birkaç saniye "henüz hazır değil" (2207027) diyor.
+    Bu hata gönderinin çıkmadığını söylüyor, o yüzden aynı kaydı kısa aralıkla yeniden denemek güvenli."""
+    for deneme in range(8):
+        try:
+            return api.cagir('POST', f'{ig}/media_publish', {'creation_id': cid})['id']
+        except RuntimeError as e:
+            if '2207027' not in str(e) or deneme == 7:
+                raise
+            saat.uyu(15)
+
+
 def zaten_var(api, ig, is_, gun=10):
     """Aynı açıklamayla son günlerde paylaşılmış gönderi (elle atılmış ya da kaydı kaçmış olabilir)."""
     if not is_.get('aciklama'):
@@ -532,7 +544,7 @@ def paylas():
                 kalan = (hedef - saat.simdi()).total_seconds()
                 if kalan > 0:
                     saat.uyu(kalan)
-                mid = api.cagir('POST', f'{ig}/media_publish', {'creation_id': cid})['id']
+                mid = yayinla(api, ig, cid)
                 sonuc = {'id': mid}
                 try:
                     sonuc['link'] = api.cagir('GET', mid, {'fields': 'permalink'}).get('permalink')
@@ -545,7 +557,7 @@ def paylas():
                     try:
                         c2 = api.cagir('POST', f'{ig}/media', {'media_type': 'STORIES', 'video_url': is_['url']['video']})['id']
                         hazir_bekle(api, c2, int(cfg.get('video_bekleme_sn', 900)))
-                        durum['paylasilan'][i['id']]['hikaye'] = api.cagir('POST', f'{ig}/media_publish', {'creation_id': c2})['id']
+                        durum['paylasilan'][i['id']]['hikaye'] = yayinla(api, ig, c2)
                     except RuntimeError as e:
                         bildir('Reel hikâyeye konamadı', f'{i["baslik"]}: {e}', 'warning')
             onceki = saat.simdi()
