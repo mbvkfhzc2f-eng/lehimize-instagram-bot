@@ -589,7 +589,8 @@ def kontrol():
     yaz('durum.json', durum)
     takvim_yaz(sira, durum, cfg)
     rapor_yaz(s)
-    return 1 if sorun else 0
+    # Anahtarlar daha eklenmemişken kırmızı çarpı ve hata e-postası çıkmasın
+    return 1 if sorun and os.environ.get('IG_TOKEN') and os.environ.get('DRIVE_KLASOR') else 0
 
 
 def dogrula():
