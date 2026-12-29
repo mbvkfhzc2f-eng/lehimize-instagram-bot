@@ -1,0 +1,121 @@
+name: Instagram paylaşımı
+
+on:
+  # GitHub'ın zamanlayıcısı saatlerce gecikebiliyor. Bot bu yüzden 5 saat 20 dakika öncesinden uyanabilir ve saatini bekler;
+  # aynı gönderi iki kez gitmez. Dakikalar saat başından uzak seçildi.
+  schedule:
+    - cron: '7,37 * * * *'
+    - cron: '19 10,11,12,13,14 * * *'
+    - cron: '52 10,12,14 * * *'
+  # Uzaktan komut: .tetik dosyasının ilk satırı kipi verir (paylas, kontrol, dogrula, simdi).
+  push:
+    branches: [main]
+    paths: ['.tetik']
+  workflow_dispatch:
+    inputs:
+      kip:
+        description: 'kontrol: her parçayı dener, paylaşmaz · dogrula: Instagram dosyaları kabul ediyor mu, yayınlamaz · simdi: ilk gönderileri hemen paylaşır · paylas: normal çalışma'
+        type: choice
+        options: [kontrol, dogrula, simdi, paylas]
+        default: kontrol
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: lehimize-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Kip
+        id: kip
+        env:
+          GIRDI: ${{ inputs.kip }}
+          OLAY: ${{ github.event_name }}
+        run: |
+          k=paylas
+          if [ "$OLAY" = workflow_dispatch ]; then k="$GIRDI"; elif [ "$OLAY" = push ]; then k="$(head -n1 .tetik | tr -cd 'a-z')"; fi
+          case "$k" in paylas|kontrol|dogrula|simdi) ;; *) k=paylas ;; esac
+          echo "kip=$k" >> "$GITHUB_OUTPUT"; echo "Kip: $k"
+
+      - name: Güncel anahtar (önbellek)
+        uses: actions/cache/restore@v4
+        with:
+          path: .igtok
+          key: igtok-${{ github.run_id }}
+          restore-keys: igtok-
+
+      - name: Anahtarı aç
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 token_store.py yukle
+
+      - name: Kontrol
+        if: steps.kip.outputs.kip == 'kontrol'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DRIVE_KLASOR: ${{ secrets.DRIVE_KLASOR }}
+        run: python3 bot.py kontrol
+
+      - name: Sıradaki işleri hazırla
+        id: hazir
+        if: steps.kip.outputs.kip != 'kontrol'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          DRIVE_KLASOR: ${{ secrets.DRIVE_KLASOR }}
+          MOD: ${{ steps.kip.outputs.kip }}
+          SIMDI_PAYLAS: ${{ steps.kip.outputs.kip == 'simdi' && '1' || '' }}
+        run: python3 bot.py hazirla
+
+      - name: Dosyaları geçici olarak yayına koy
+        if: steps.hazir.outputs.var == '1'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+          retention-days: 1
+
+      - name: Pages
+        id: yayin
+        if: steps.hazir.outputs.var == '1'
+        uses: actions/deploy-pages@v4
+
+      - name: Kimlik
+        run: |
+          git config user.name "lehimize-bot"
+          git config user.email "lehimize-bot@users.noreply.github.com"
+
+      - name: Doğrula (yayınlamaz)
+        if: steps.hazir.outputs.var == '1' && steps.kip.outputs.kip == 'dogrula'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          SITE_ADRESI: ${{ steps.yayin.outputs.page_url }}
+        run: python3 bot.py dogrula
+
+      - name: Saatinde paylaş
+        if: steps.hazir.outputs.var == '1' && steps.kip.outputs.kip != 'dogrula'
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          SITE_ADRESI: ${{ steps.yayin.outputs.page_url }}
+        run: python3 bot.py paylas
+
+      - name: Durumu kaydet
+        if: always()
+        run: |
+          git add -A durum.json sira.json TAKVIM.md KONTROL.md 2>/dev/null || true
+          for f in durum.json sira.json TAKVIM.md KONTROL.md; do [ -f "$f" ] && git add "$f"; done
+          if ! git diff --cached --quiet; then
+            git commit -m "Durum"
+            for i in 1 2 3 4; do git push origin HEAD:main && break; git pull --rebase -X theirs origin main; sleep 3; done
+          fi

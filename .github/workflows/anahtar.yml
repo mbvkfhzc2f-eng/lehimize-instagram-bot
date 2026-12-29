@@ -1,0 +1,34 @@
+name: Instagram anahtarını yenile
+
+# Anahtar 60 gün geçerli; her yenilemede süre baştan başlar. Üç günde bir denenir.
+on:
+  schedule:
+    - cron: '43 3 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lehimize-anahtar
+
+jobs:
+  yenile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with:
+          path: .igtok
+          key: igtok-${{ github.run_id }}
+          restore-keys: igtok-
+      - id: yenile
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 token_store.py yenile
+      - if: steps.yenile.outputs.kaydet == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .igtok
+          key: igtok-${{ github.run_id }}

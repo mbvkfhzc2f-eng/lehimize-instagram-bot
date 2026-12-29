@@ -1,0 +1,14 @@
+{
+ "api_surumu": "v24.0",
+ "ig_kullanici": "lehimize",
+ "reels_saati": "19:00",
+ "bekleme_dk": 320,
+ "gecikme_saat": 5,
+ "ara_dk": 10,
+ "on_hazirlik_dk": 8,
+ "video_bekleme_sn": 900,
+ "reels_hikayede": true,
+ "reels_yapay_zeka_etiketi": true,
+ "drive_yeni_videolar": true,
+ "drive_atla": []
+}
