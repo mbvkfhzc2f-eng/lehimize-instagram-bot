@@ -1,6 +1,6 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 29.12.2026 04:44
+Son güncelleme: 29.12.2026 11:00
 
 ## Sıradakiler
 
@@ -24,6 +24,9 @@ Son güncelleme: 29.12.2026 04:44
 | 12.01.2027 19:00 | Reel | Üç adliye bir saat |
 | 13.01.2027 19:00 | Reel | Süreden ret |
 | 14.01.2027 19:00 | Reel | Uydurma emsal |
+| 15.01.2027 19:00 | Reel | Yaz babam yaz |
+| 16.01.2027 19:00 | Reel | Ölünün açtığı dava |
+| 17.01.2027 19:00 | Reel | Değişen emsal |
 
 ## Paylaşılanlar
 
