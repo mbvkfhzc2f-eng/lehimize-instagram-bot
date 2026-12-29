@@ -1,15 +1,16 @@
 # Son kontrol
 
-29.12.2026 04:07
+29.12.2026 04:20
 
-- ⛔ IG_TOKEN eklenmemiş.
+- ✅ Instagram: @lehimize, hesap türü BUSINESS
+- ✅ Paylaşım izni var. Son 24 saatte API ile 0 gönderi.
 - ✅ Drive: 17 video görünüyor.
 
 Sıradaki işler:
 
-- 29.12 10:00 · 4 cümle, yalnız biri hakaret
-- 29.12 12:30 · 2026 Avukat Bingosu
-- 29.12 12:45 · 2026 Avukat Bingosu (hikâye)
-- 29.12 15:00 · Avukatsan bu hatayı 3 saniyede görürsün
-- 29.12 19:00 · Lan
-- 30.12 19:00 · Yanlış dosya
+- 29.12 04:15 · Sabit hikâye: Nedir 1
+- 29.12 04:15 · Sabit hikâye: Nedir 2
+- 29.12 04:15 · Sabit hikâye: Nedir 3
+- 29.12 04:15 · Sabit hikâye: Nedir 4
+- 29.12 04:15 · Sabit hikâye: Nasıl 1
+- 29.12 04:15 · Sabit hikâye: Nasıl 2
