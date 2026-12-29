@@ -85,9 +85,30 @@ jobs:
           path: _site
           retention-days: 1
 
+      # GitHub az önce yüklenen dosyayı bazen birkaç saniye göremiyor ("Found 0 artifact(s)"). Bu yüzden üç deneme var.
       - name: Pages
         id: yayin
         if: steps.hazir.outputs.var == '1'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Pages için 30 sn bekle
+        if: steps.yayin.outcome == 'failure'
+        run: sleep 30
+
+      - name: Pages (2. deneme)
+        id: yayin2
+        if: steps.yayin.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Pages için 2 dk bekle
+        if: steps.yayin2.outcome == 'failure'
+        run: sleep 120
+
+      - name: Pages (3. deneme)
+        id: yayin3
+        if: steps.yayin2.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
       - name: Kimlik
@@ -99,14 +120,14 @@ jobs:
         if: steps.hazir.outputs.var == '1' && steps.kip.outputs.kip == 'dogrula'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          SITE_ADRESI: ${{ steps.yayin.outputs.page_url }}
+          SITE_ADRESI: ${{ steps.yayin.outputs.page_url || steps.yayin2.outputs.page_url || steps.yayin3.outputs.page_url }}
         run: python3 bot.py dogrula
 
       - name: Saatinde paylaş
         if: steps.hazir.outputs.var == '1' && steps.kip.outputs.kip != 'dogrula'
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          SITE_ADRESI: ${{ steps.yayin.outputs.page_url }}
+          SITE_ADRESI: ${{ steps.yayin.outputs.page_url || steps.yayin2.outputs.page_url || steps.yayin3.outputs.page_url }}
         run: python3 bot.py paylas
 
       - name: Durumu kaydet
@@ -124,4 +145,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           IG_TOKEN: ${{ secrets.IG_TOKEN && '1' || '' }}
-        run: git pull -q --rebase -X theirs origin main || true; python3 uyandir.py
+          SONUC: ${{ job.status }}
+        run: |
+          if [ "$SONUC" = failure ]; then sleep 300; fi   # hata sürüyorsa peş peşe denemesin
+          git pull -q --rebase -X theirs origin main || true
+          python3 uyandir.py
