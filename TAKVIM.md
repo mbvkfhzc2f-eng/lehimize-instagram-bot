@@ -1,13 +1,12 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 29.12.2026 04:38
+Son güncelleme: 29.12.2026 04:39
 
 ## Sıradakiler
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
 | 29.12.2026 04:16 | Hikâye | Sabit hikâye: Nedir, kapanış ve kapak |
-| 29.12.2026 04:16 | Hikâye | Sabit hikâye: Nasıl, kapanış ve kapak |
 | 29.12.2026 04:16 | Hikâye | Sabit hikâye: Emsaller, kapanış ve kapak |
 | 29.12.2026 04:16 | Hikâye | Sabit hikâye: SSS, kapanış ve kapak |
 | 29.12.2026 12:45 | Hikâye | 2026 Avukat Bingosu (hikâye) |
@@ -33,6 +32,7 @@ Son güncelleme: 29.12.2026 04:38
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
+| 29.12.2026 04:39 | Hikâye | [Sabit hikâye: Nasıl, kapanış ve kapak](https://www.instagram.com/stories/lehimize/4062505037879710145) |
 | 29.12.2026 04:38 | Hikâye | [Sabit hikâye: SSS 4](https://www.instagram.com/stories/lehimize/4062504278711544804) |
 | 29.12.2026 04:37 | Hikâye | [Sabit hikâye: SSS 3](https://www.instagram.com/stories/lehimize/4062503756940143526) |
 | 29.12.2026 04:36 | Hikâye | [Sabit hikâye: SSS 2](https://www.instagram.com/stories/lehimize/4062503235470689044) |

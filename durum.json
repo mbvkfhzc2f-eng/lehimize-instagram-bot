@@ -113,6 +113,12 @@
    "tur": "hikaye",
    "id": "18151573231593560",
    "link": "https://www.instagram.com/stories/lehimize/4062504278711544804"
+  },
+  "h2-k": {
+   "zaman": "2026-12-29T04:39:32+03:00",
+   "tur": "hikaye",
+   "id": "18136995208695907",
+   "link": "https://www.instagram.com/stories/lehimize/4062505037879710145"
   }
  },
  "slotlar": {},
@@ -120,10 +126,5 @@
   "h1-k": 1
  },
  "atlanan": {},
- "drive_eksik": [],
- "son_hata": {
-  "zaman": "2026-12-29T04:39:19+03:00",
-  "gonderi": "h1-k",
-  "hata": "Instagram 400 (media_publish): The media is not ready for publishing, please wait for a moment · 9007 · 2207027"
- }
+ "drive_eksik": []
 }
