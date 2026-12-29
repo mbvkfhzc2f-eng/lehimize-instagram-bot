@@ -1,9 +1,9 @@
 # Son kontrol
 
-29.12.2026 04:00
+29.12.2026 04:07
 
 - ⛔ IG_TOKEN eklenmemiş.
-- ⛔ DRIVE_KLASOR eklenmemiş.
+- ✅ Drive: 17 video görünüyor.
 
 Sıradaki işler:
 
