@@ -193,6 +193,38 @@
   "medya": "hikaye/4-4.jpg"
  },
  {
+  "id": "h1-k",
+  "tur": "hikaye",
+  "baslik": "Sabit hikâye: Nedir, kapanış ve kapak",
+  "zaman": "2026-12-29T04:16",
+  "ara_dk": 1,
+  "medya": "hikaye/1-k.jpg"
+ },
+ {
+  "id": "h2-k",
+  "tur": "hikaye",
+  "baslik": "Sabit hikâye: Nasıl, kapanış ve kapak",
+  "zaman": "2026-12-29T04:16",
+  "ara_dk": 1,
+  "medya": "hikaye/2-k.jpg"
+ },
+ {
+  "id": "h3-k",
+  "tur": "hikaye",
+  "baslik": "Sabit hikâye: Emsaller, kapanış ve kapak",
+  "zaman": "2026-12-29T04:16",
+  "ara_dk": 1,
+  "medya": "hikaye/3-k.jpg"
+ },
+ {
+  "id": "h4-k",
+  "tur": "hikaye",
+  "baslik": "Sabit hikâye: SSS, kapanış ve kapak",
+  "zaman": "2026-12-29T04:16",
+  "ara_dk": 1,
+  "medya": "hikaye/4-k.jpg"
+ },
+ {
   "id": "v14",
   "tur": "reels",
   "baslik": "Lan",
