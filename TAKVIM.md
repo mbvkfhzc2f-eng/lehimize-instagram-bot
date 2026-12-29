@@ -1,15 +1,12 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 29.12.2026 04:07
+Son güncelleme: 29.12.2026 04:11
 
 ## Sıradakiler
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
-| 29.12.2026 10:00 | Kaydırmalı | 4 cümle, yalnız biri hakaret |
-| 29.12.2026 12:30 | Tek görsel | 2026 Avukat Bingosu |
 | 29.12.2026 12:45 | Hikâye | 2026 Avukat Bingosu (hikâye) |
-| 29.12.2026 15:00 | Kaydırmalı | Avukatsan bu hatayı 3 saniyede görürsün |
 | 29.12.2026 19:00 | Reel | Lan |
 | 30.12.2026 19:00 | Reel | Yanlış dosya |
 | 31.12.2026 19:00 | Reel | Gece 00.01 dilekçesi |
@@ -32,3 +29,6 @@ Son güncelleme: 29.12.2026 04:07
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
+| 29.12.2026 04:11 | Kaydırmalı | [Avukatsan bu hatayı 3 saniyede görürsün](https://www.instagram.com/p/Dhg3cMJkURe/) |
+| 29.12.2026 04:10 | Tek görsel | [2026 Avukat Bingosu](https://www.instagram.com/p/Dhg3VyPvsDw/) |
+| 29.12.2026 04:09 | Kaydırmalı | [4 cümle, yalnız biri hakaret](https://www.instagram.com/p/Dhg3PK0Ea-0/) |
