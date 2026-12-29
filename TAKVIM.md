@@ -1,12 +1,11 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 29.12.2026 04:30
+Son güncelleme: 29.12.2026 04:31
 
 ## Sıradakiler
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
-| 29.12.2026 04:15 | Hikâye | Sabit hikâye: Emsaller 1 |
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: Emsaller 2 |
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: Emsaller 3 |
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: Emsaller 4 |
@@ -14,6 +13,10 @@ Son güncelleme: 29.12.2026 04:30
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: SSS 2 |
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: SSS 3 |
 | 29.12.2026 04:15 | Hikâye | Sabit hikâye: SSS 4 |
+| 29.12.2026 04:16 | Hikâye | Sabit hikâye: Nedir, kapanış ve kapak |
+| 29.12.2026 04:16 | Hikâye | Sabit hikâye: Nasıl, kapanış ve kapak |
+| 29.12.2026 04:16 | Hikâye | Sabit hikâye: Emsaller, kapanış ve kapak |
+| 29.12.2026 04:16 | Hikâye | Sabit hikâye: SSS, kapanış ve kapak |
 | 29.12.2026 12:45 | Hikâye | 2026 Avukat Bingosu (hikâye) |
 | 29.12.2026 19:00 | Reel | Lan |
 | 30.12.2026 19:00 | Reel | Yanlış dosya |
@@ -37,6 +40,7 @@ Son güncelleme: 29.12.2026 04:30
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
+| 29.12.2026 04:31 | Hikâye | [Sabit hikâye: Emsaller 1](https://www.instagram.com/stories/lehimize/4062500666157527184) |
 | 29.12.2026 04:30 | Hikâye | [Sabit hikâye: Nasıl 4](https://www.instagram.com/stories/lehimize/4062500108877127957) |
 | 29.12.2026 04:29 | Hikâye | [Sabit hikâye: Nasıl 3](https://www.instagram.com/stories/lehimize/4062499588473063792) |
 | 29.12.2026 04:28 | Hikâye | [Sabit hikâye: Nasıl 2](https://www.instagram.com/stories/lehimize/4062499072338757150) |
