@@ -308,7 +308,7 @@ def yeni_videolar(sira, durum, cfg):
             eksik.append(f'{no} {k["ad"]}: {" ve ".join(yok)} yok')
             continue
         sira.append({'id': f'v{no}', 'tur': 'reels', 'baslik': k['ad'], 'no': no, 'video': k['video'][0], 'kapak': k['kapak'][0],
-                     'yapay_zeka': bool(cfg.get('reels_yapay_zeka_etiketi', True)), 'aciklama': drive.metin(k['metin'][1])})
+                     'yapay_zeka': bool(cfg.get('reels_yapay_zeka_etiketi', False)), 'aciklama': drive.metin(k['metin'][1])})
         eklenen.append(f'{no} {k["ad"]}')
     if eklenen:
         yaz('sira.json', sira)

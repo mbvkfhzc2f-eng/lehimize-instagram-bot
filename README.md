@@ -7,7 +7,6 @@
 - **Takvim:** [TAKVIM.md](TAKVIM.md). Bot her çalışmada günceller.
 - **Aynı gönderi iki kez gitmez.** Elle paylaştığın gönderiyi de açıklamasından tanır.
 - **Hata olursa haber verir.** Depoda bir kayıt (Issues) açar, GitHub sana e-posta gönderir. Bot kendisi yeniden dener, düzelince kaydı kapatır.
-- **Yapay zekâ etiketi:** Gerçekçi yapay zekâ görüntüsü olan gönderilere Instagram'ın etiketini koyar. 2 Aralık 2026'dan beri etiketsiz gerçekçi yapay zekâ içeriği önerilere girmiyor ve etiket API'de yalnız paylaşırken konabiliyor.
 
 ## Yeni video eklemek
 
