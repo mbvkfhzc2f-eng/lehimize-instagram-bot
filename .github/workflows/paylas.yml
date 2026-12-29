@@ -1,12 +1,10 @@
 name: Instagram paylaşımı
 
 on:
-  # GitHub'ın zamanlayıcısı saatlerce gecikebiliyor. Bot bu yüzden 5 saat 20 dakika öncesinden uyanabilir ve saatini bekler;
-  # aynı gönderi iki kez gitmez. Dakikalar saat başından uzak seçildi.
+  # Asıl saat "Uyandırma" iş akışında (uyandir.py). Bu zamanlayıcı yedek: GitHub onu günde 3-5 kez, gecikmeyle çalıştırıyor.
+  # Aynı gönderi iki kez gitmez.
   schedule:
     - cron: '7,37 * * * *'
-    - cron: '19 10,11,12,13,14 * * *'
-    - cron: '52 10,12,14 * * *'
   # Uzaktan komut: .tetik dosyasının ilk satırı kipi verir (paylas, kontrol, dogrula, simdi).
   push:
     branches: [main]
@@ -20,6 +18,7 @@ on:
         default: kontrol
 
 permissions:
+  actions: write
   contents: write
   pages: write
   id-token: write
@@ -31,7 +30,7 @@ concurrency:
 jobs:
   bot:
     runs-on: ubuntu-latest
-    timeout-minutes: 358
+    timeout-minutes: 240
     environment:
       name: github-pages
     steps:
@@ -119,3 +118,10 @@ jobs:
             git commit -m "Durum"
             for i in 1 2 3 4; do git push origin HEAD:main && break; git pull --rebase -X theirs origin main; sleep 3; done
           fi
+
+      - name: Bir sonraki paylaşım için uyandırmayı kur
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN && '1' || '' }}
+        run: git pull -q --rebase -X theirs origin main || true; python3 uyandir.py

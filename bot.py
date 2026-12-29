@@ -272,7 +272,11 @@ def takvim_yaz(sira, durum, cfg):
         s.append(f'| {datetime.fromisoformat(p["zaman"]):%d.%m.%Y %H:%M} | {ad[i["tur"]]} | {b} |')
     if durum['atlanan']:
         s += ['', '## Atlananlar', ''] + [f'- {adlar.get(k, {}).get("baslik", k)}: {v}' for k, v in durum['atlanan'].items()]
-    (KOK / 'TAKVIM.md').write_text('\n'.join(s) + '\n', encoding='utf-8')
+    yol, metin = KOK / 'TAKVIM.md', '\n'.join(s) + '\n'
+    # Yalnız saati değişen dosya için depoya boş yere kayıt atılmasın
+    sade = lambda t: re.sub(r'Son güncelleme: .*', '', t)
+    if not yol.exists() or sade(yol.read_text(encoding='utf-8')) != sade(metin):
+        yol.write_text(metin, encoding='utf-8')
 
 
 def yeni_videolar(sira, durum, cfg):
@@ -460,6 +464,19 @@ def kaydet(mesaj):
     bildir('Durum kaydedilemedi', 'durum.json depoya yazılamadı; aynı gönderi yine de iki kez gitmez (açıklama denetimi).', 'warning')
 
 
+def tazele(durum, is_):
+    """Uzun beklemeden sonra depoyu günceller. Gönderi silinmiş, bekletilmiş ya da paylaşılmışsa None döner."""
+    if os.environ.get('GITHUB_ACTIONS'):
+        kaydet('Durum')
+        subprocess.run(['git', 'pull', '-q', '--rebase', '-X', 'theirs', 'origin', 'main'], cwd=KOK, capture_output=True)
+        durum = durum_oku()
+    yeni = next((x for x in oku('sira.json', []) if x['id'] == is_['id']), None)
+    if not yeni or yeni.get('beklet') or is_['id'] in durum['paylasilan'] or is_['id'] in durum['atlanan']:
+        print(f'{is_["baslik"]}: sıradan çıkarılmış, paylaşılmıyor.')
+        return durum, None
+    return durum, dict(is_, **{k: yeni[k] for k in ('aciklama', 'alt', 'ortaklar', 'yapay_zeka', 'hikaye') if k in yeni})
+
+
 def isle(durum, p, sonuc, simdi):
     i = p['is']
     durum['paylasilan'][i['id']] = {'zaman': simdi.isoformat(timespec='seconds'), 'tur': i['tur'], **sonuc}
@@ -483,12 +500,17 @@ def paylas():
         if i['id'] in durum['paylasilan']:
             continue
         if onceki:                                         # peş peşe gönderiler arasında kısa ara
-            hedef = max(hedef, onceki + timedelta(minutes=float(cfg.get('ara_dk', 10))))
+            hedef = max(hedef, onceki + timedelta(minutes=float(i.get('ara_dk', cfg.get('ara_dk', 10)))))
         erken = hedef - timedelta(minutes=float(cfg.get('on_hazirlik_dk', 8)) if i['tur'] == 'reels' else 2)
         bekle = (erken - saat.simdi()).total_seconds()
         if bekle > 0:
             print(f'{i["baslik"]}: {hedef:%H:%M} bekleniyor ({bekle / 60:.0f} dk)', flush=True)
             saat.uyu(bekle)
+            if bekle > 180:                                # beklerken sıra değişmiş olabilir
+                durum, i = tazele(durum, i)
+                if not i:
+                    continue
+                p['is'] = i
         try:
             is_ = adresle(p)
             var = zaten_var(api, ig, i)

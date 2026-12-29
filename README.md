@@ -3,6 +3,7 @@
 [@lehimize](https://www.instagram.com/lehimize/) hesabının paylaşımlarını Instagram'ın resmî API'siyle, saatinde yapar. GitHub'ın sunucularında ücretsiz çalışır; bilgisayarın açık olması gerekmez.
 
 - **Her gün 19.00'da bir Reel.** Sıradaki videoyu Drive'daki "Lehimize AI Videolar" klasöründen kendisi alır, kapağı ve metniyle paylaşır, hikâyeye de koyar.
+- **Kendi çalar saatini kurar.** GitHub'ın zamanlayıcısı günde 3-5 kez ve saatlerce gecikmeyle çalıştığı için bot ona güvenmez; "Uyandırma" iş akışı 6 ve 1 saatlik bekleme adımlarıyla saate yaklaşır (`uyandir.py`).
 - **Takvim:** [TAKVIM.md](TAKVIM.md). Bot her çalışmada günceller.
 - **Aynı gönderi iki kez gitmez.** Elle paylaştığın gönderiyi de açıklamasından tanır.
 - **Yapay zekâ etiketi:** Gerçekçi yapay zekâ görüntüsü olan gönderilere Instagram'ın etiketini koyar. 2 Aralık 2026'dan beri etiketsiz gerçekçi yapay zekâ içeriği önerilere girmiyor ve etiket API'de yalnız paylaşırken konabiliyor.
@@ -30,6 +31,10 @@ Numara iki haneli olsun. Kapağı ya da metni eksik olan video sıraya girmez, b
 
 Instagram anahtarı üç günde bir kendiliğinden yenilenir. Bozulursa: [Meta paneli](https://developers.facebook.com/apps/1133077682509852/use_cases/customize/API-Setup/?use_case_enum=INSTAGRAM_BUSINESS) › Generate access tokens › lehimize › **Generate token**, sonra `IG_TOKEN`'ı güncelle.
 
+## Bekleme ortamları
+
+**Settings › Environments** altında iki ortam var ve "Wait timer" süreleri adlarıyla aynı olmalı: `bekle-360` (360 dk) ve `bekle-60` (60 dk). Silinirse bot GitHub'ın zamanlayıcısıyla, gecikmeli çalışır.
+
 ## Elle çalıştırmak
 
 **Actions › Instagram paylaşımı › Run workflow**:
@@ -46,4 +51,4 @@ Instagram anahtarı üç günde bir kendiliğinden yenilenir. Bozulursa: [Meta p
 - `sira.json`: gönderiler. `zaman` varsa o saatte gider, yoksa Reel sırasına girer. `beklet: true` gönderiyi bekletir, `ortaklar: ["hesap"]` ortak gönderi yapar.
 - `config.json`: Reel saati, gecikme payı, hikâye ve etiket ayarları.
 - `durum.json`: neyin ne zaman paylaşıldığı.
-- `bot.py`, `drive.py`, `token_store.py`: kod. Yalnız Python standart kütüphanesi.
+- `bot.py`, `drive.py`, `token_store.py`, `uyandir.py`: kod. Yalnız Python standart kütüphanesi.
