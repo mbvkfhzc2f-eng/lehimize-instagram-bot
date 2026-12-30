@@ -1,12 +1,11 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 30.12.2026 05:10
+Son güncelleme: 30.12.2026 05:11
 
 ## Sıradakiler
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
-| 30.12.2026 04:50 | Hikâye | Sabit hikâye: SSS 2 (öne çıkan için) |
 | 30.12.2026 04:50 | Hikâye | Sabit hikâye: SSS 3 (öne çıkan için) |
 | 30.12.2026 04:50 | Hikâye | Sabit hikâye: SSS 4 (öne çıkan için) |
 | 30.12.2026 04:50 | Hikâye | Sabit hikâye: SSS, kapanış ve kapak (öne çıkan için) |
@@ -32,6 +31,7 @@ Son güncelleme: 30.12.2026 05:10
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
+| 30.12.2026 05:11 | Hikâye | [Sabit hikâye: SSS 2 (öne çıkan için)](https://www.instagram.com/stories/lehimize/4063245639776780385) |
 | 30.12.2026 05:10 | Hikâye | [Sabit hikâye: SSS 1 (öne çıkan için)](https://www.instagram.com/stories/lehimize/4063245111873269895) |
 | 30.12.2026 05:09 | Hikâye | [Sabit hikâye: Emsaller, kapanış ve kapak (öne çıkan için)](https://www.instagram.com/stories/lehimize/4063244582518524891) |
 | 30.12.2026 05:08 | Hikâye | [Sabit hikâye: Emsaller 4 (öne çıkan için)](https://www.instagram.com/stories/lehimize/4063244055940466160) |
