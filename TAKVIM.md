@@ -1,12 +1,11 @@
 # Lehimize AI Instagram takvimi
 
-Son güncelleme: 01.01.2027 19:01
+Son güncelleme: 02.01.2027 19:00
 
 ## Sıradakiler
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
-| 02.01.2027 19:00 | Reel | Başkasının yerine yatmak |
 | 03.01.2027 19:00 | Reel | Müvekkilin ağzından kaçan |
 | 04.01.2027 19:00 | Reel | E-duruşma butonu |
 | 05.01.2027 19:00 | Reel | Üç kelime |
@@ -25,6 +24,7 @@ Son güncelleme: 01.01.2027 19:01
 
 | Tarih | Tür | Gönderi |
 |---|---|---|
+| 02.01.2027 19:00 | Reel | [Başkasının yerine yatmak](https://www.instagram.com/reel/DhsveLKn4lz/) |
 | 01.01.2027 19:00 | Reel | [Beş ekmek](https://www.instagram.com/reel/DhqKyD2ohuY/) |
 | 31.12.2026 19:00 | Reel | [Gece 00.01 dilekçesi](https://www.instagram.com/reel/Dhnl_qOh_t-/) |
 | 30.12.2026 19:00 | Reel | [Yanlış dosya](https://www.instagram.com/reel/DhlBFl_JWp2/) |
